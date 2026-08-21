@@ -50,18 +50,35 @@
   }
   .eyebrow::before{content:"";width:1.6rem;height:2px;background:var(--indigo);border-radius:2px;}
 
-  /* ---------- header ---------- */
-  .topbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.5rem 0 3.25rem;flex-wrap:wrap;}
-  .wordmark{font-weight:600;font-size:.95rem;letter-spacing:-.01em;}
-  .wordmark span{display:block;color:var(--ink-soft);font-size:.74rem;font-weight:400;letter-spacing:.02em;margin-top:.1rem;}
-  .lang{display:flex;gap:.15rem;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.2rem;}
-  .lang button{
-    background:none;border:none;border-radius:999px;padding:.32rem .78rem;cursor:pointer;
-    color:var(--ink-soft);font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.08em;
+  /* ---------- sticky top bar ---------- */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(246,244,253,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
   }
-  .lang button[aria-pressed="true"]{background:var(--indigo);color:#fff;}
+  .nav-in{display:flex;align-items:center;gap:1.25rem;padding-top:.8rem;padding-bottom:.8rem;}
+  .nav-brand{
+    text-decoration:none;font-weight:600;font-size:.95rem;letter-spacing:-.015em;
+    margin-right:auto;line-height:1.2;white-space:nowrap;
+  }
+  .nav-brand span{display:block;font-weight:400;font-size:.7rem;color:var(--ink-soft);letter-spacing:.01em;}
+  .nav-links{display:none;gap:1.6rem;font-size:.9rem;}
+  @media(min-width:900px){.nav-links{display:flex;}}
+  .nav-links a{
+    text-decoration:none;color:var(--ink-soft);padding-bottom:3px;
+    border-bottom:1.5px solid transparent;transition:color .15s,border-color .15s;
+  }
+  .nav-links a:hover{color:var(--indigo);border-bottom-color:var(--indigo);}
+  .nav-cta{
+    display:inline-block;text-decoration:none;white-space:nowrap;
+    font-size:.85rem;font-weight:600;padding:.52rem 1.05rem;border-radius:999px;
+    background:var(--indigo);color:#fff;transition:box-shadow .16s,transform .16s;
+  }
+  .nav-cta:hover{transform:translateY(-1px);box-shadow:0 7px 18px -7px rgba(64,51,224,.6);}
+  [id]{scroll-margin-top:5.25rem;}
 
   /* ---------- hero ---------- */
+  .hero{padding-top:3.5rem;}
   .hero h1{max-width:18ch;}
   .hl{
     background-image:linear-gradient(transparent 62%,var(--amber-soft) 62%);
@@ -75,8 +92,6 @@
     background:var(--indigo);color:#fff;transition:transform .16s,box-shadow .16s,background .16s;
   }
   .btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px -8px rgba(64,51,224,.55);}
-  .btn-quiet{background:transparent;color:var(--indigo);}
-  .btn-quiet:hover{background:rgba(64,51,224,.07);box-shadow:none;}
   .btn-light{background:#fff;color:var(--ink);border-color:#fff;}
   .btn-light:hover{box-shadow:0 8px 22px -8px rgba(0,0,0,.5);}
   .btn-ghost-light{background:transparent;color:#fff;border-color:rgba(255,255,255,.4);}
@@ -98,6 +113,69 @@
     font-size:1.28rem;letter-spacing:-.025em;color:var(--accent);margin-bottom:.2rem;
   }
   .p-line{display:block;font-size:.98rem;color:var(--ink-soft);line-height:1.45;}
+
+
+  /* ---------- mock dashboard ---------- */
+  .shot{margin:4rem 0 0;}
+  .shot-frame{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;
+    box-shadow:0 32px 64px -34px rgba(20,17,58,.45),0 4px 14px -8px rgba(20,17,58,.12);
+  }
+  .shot-bar{
+    display:flex;align-items:center;gap:.7rem;padding:.7rem 1rem;
+    border-bottom:1px solid var(--line);background:#FBFAFE;
+  }
+  .dots{display:flex;gap:.32rem;}
+  .dots i{width:.5rem;height:.5rem;border-radius:50%;background:var(--line);display:block;}
+  .shot-title{font-size:.78rem;font-weight:600;letter-spacing:-.01em;}
+  .shot-date{
+    margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:.62rem;
+    letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);
+  }
+  .shot-body{padding:1.1rem;}
+
+  .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem;}
+  @media(min-width:620px){.kpis{grid-template-columns:repeat(4,1fr);}}
+  .kpi{background:#FBFAFE;border:1px solid var(--line);border-radius:10px;padding:.75rem .85rem;}
+  .kpi-k{
+    display:block;font-family:"JetBrains Mono",monospace;font-size:.56rem;letter-spacing:.13em;
+    text-transform:uppercase;color:var(--ink-soft);margin-bottom:.3rem;
+  }
+  .kpi-v{
+    display:block;font-family:"Bricolage Grotesque",sans-serif;font-weight:700;
+    font-size:1.32rem;letter-spacing:-.03em;line-height:1;
+  }
+  .kpi-d{display:block;font-size:.66rem;color:var(--teal);margin-top:.28rem;font-weight:500;}
+
+  .panels{display:grid;gap:.6rem;margin-top:.6rem;}
+  @media(min-width:760px){.panels{grid-template-columns:1.15fr 1fr;}}
+  .panel{background:#FBFAFE;border:1px solid var(--line);border-radius:10px;padding:.85rem;}
+  .panel-h{
+    display:flex;align-items:baseline;justify-content:space-between;gap:.6rem;margin-bottom:.75rem;
+  }
+  .panel-t{font-size:.76rem;font-weight:600;}
+  .panel-s{font-family:"JetBrains Mono",monospace;font-size:.58rem;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--ink-soft);}
+  .bars{display:block;width:100%;height:88px;}
+
+  .tbl{width:100%;border-collapse:collapse;font-size:.72rem;}
+  .tbl th{
+    text-align:left;font-family:"JetBrains Mono",monospace;font-size:.55rem;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--ink-soft);font-weight:500;padding:0 0 .5rem;
+  }
+  .tbl td{padding:.42rem 0;border-top:1px solid var(--line);}
+  .tbl .num{text-align:right;font-family:"JetBrains Mono",monospace;font-variant-numeric:tabular-nums;}
+  .tbl .co{font-weight:600;}
+  @media(max-width:520px){.tbl .hide-s{display:none;}}
+
+  .srcs{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.7rem;}
+  .src{
+    display:inline-flex;align-items:center;gap:.32rem;font-size:.64rem;color:var(--ink-soft);
+    background:#fff;border:1px solid var(--line);border-radius:999px;padding:.24rem .6rem;
+  }
+  .src::before{content:"";width:.38rem;height:.38rem;border-radius:50%;background:var(--teal);}
+  .src.warn::before{background:var(--amber);}
+  .shot-cap{margin:1.1rem 0 0;font-size:.9rem;color:var(--ink-soft);max-width:42rem;}
 
   /* ---------- sections ---------- */
   section{padding:4.75rem 0;}
@@ -124,7 +202,10 @@
     margin:2.5rem 0 0;display:flex;align-items:center;gap:.8rem;
   }
   .grouplab::after{content:"";flex:1;height:1px;background:var(--line);}
-  @media(min-width:780px){.cards{grid-template-columns:1fr 1fr;}.cards-3{grid-template-columns:repeat(3,1fr);}}
+  @media(min-width:780px){
+    .cards{grid-template-columns:1fr 1fr;}
+    .cards-3{grid-template-columns:repeat(3,1fr);}
+  }
   .card{
     background:var(--card);border:1px solid var(--line);border-radius:14px;
     padding:1.55rem 1.5rem;position:relative;overflow:hidden;transition:transform .18s,box-shadow .18s;
@@ -165,222 +246,263 @@
   }
 
   footer{padding:4.5rem 0 4rem;}
-  .links{display:flex;flex-wrap:wrap;gap:1.4rem;margin-top:2.2rem;font-size:.9rem;}
-  .links a{color:var(--ink-soft);text-decoration:none;border-bottom:1.5px solid var(--line);padding-bottom:2px;}
-  .links a:hover{color:var(--indigo);border-color:var(--indigo);}
+  .contact{margin-top:2.2rem;font-size:.95rem;}
+  .contact a{color:var(--ink-soft);text-decoration:none;border-bottom:1.5px solid var(--line);padding-bottom:2px;}
+  .contact a:hover{color:var(--indigo);border-color:var(--indigo);}
 
   @media(prefers-reduced-motion:reduce){*{transition:none!important;}}
 </style>
 </head>
 <body>
 
-<div class="wrap">
-  <header class="topbar">
-    <div class="wordmark">
-      Benjamin Rey
-      <span data-en="Fractional CTO — Senior data &amp; software engineer" data-fr="CTO à temps partagé — Ingénieur data &amp; logiciel senior">Fractional CTO — Senior data &amp; software engineer</span>
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="nav-brand" href="#top">Benjamin Rey<span>Fractional CTO — Data &amp; software engineer</span></a>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#method">Method</a>
+      <a href="#sample">Work sample</a>
+      <a href="#about">About</a>
     </div>
-    <div class="lang" role="group" aria-label="Language">
-      <button type="button" data-lang="en" aria-pressed="true">EN</button>
-      <button type="button" data-lang="fr" aria-pressed="false">FR</button>
-    </div>
-  </header>
+    <a class="nav-cta" href="https://calendar.app.google/4XwzG6Q6m8ZoAsHT8">Book a call</a>
+  </div>
+</nav>
 
+<div class="wrap" id="top">
   <main>
 
     <div class="hero">
-      <h1 data-en-html='I build the systems that make <span class="hl">fund operations</span> faster, cheaper and more reliable.'
-          data-fr-html='Je construis les systèmes qui rendent <span class="hl">les opérations d’un fonds</span> plus rapides, moins coûteuses et plus fiables.'>I build the systems that make <span class="hl">fund operations</span> faster, cheaper and more reliable.</h1>
-      <p class="lead"
-         data-en="Fractional CTO and senior engineer for private equity and private credit firms. I take the manual work out of the processes your team repeats every quarter."
-         data-fr="CTO à temps partagé et ingénieur senior pour les sociétés de private equity et de dette privée. Je sors le travail manuel des processus que votre équipe répète chaque trimestre.">Fractional CTO and senior engineer for private equity and private credit firms. I take the manual work out of the processes your team repeats every quarter.</p>
+      <h1>I build the systems that make <span class="hl">fund operations</span> faster, cheaper and more reliable.</h1>
+      <p class="lead">Fractional CTO and senior engineer for private equity and private credit firms. I take the manual work out of the processes your team repeats every quarter.</p>
       <div class="actions">
-        <a class="btn" href="https://calendar.app.google/4XwzG6Q6m8ZoAsHT8" data-en="Book a 30-minute call" data-fr="Réserver 30 minutes">Book a 30-minute call</a>
+        <a class="btn" href="https://calendar.app.google/4XwzG6Q6m8ZoAsHT8">Book a 30-minute call</a>
       </div>
 
       <div class="promise">
         <div class="pitem" style="--accent:var(--indigo)">
           <span class="p-mark" aria-hidden="true"></span>
-          <span class="p-word" data-en="Faster" data-fr="Plus rapide">Faster</span>
-          <span class="p-line" data-en="Cycles that take days instead of weeks, and answers while the question is still being asked."
-                data-fr="Des cycles qui prennent des jours plutôt que des semaines, et des réponses pendant que la question est encore posée.">Cycles that take days instead of weeks, and answers while the question is still being asked.</span>
+          <span class="p-word">Faster</span>
+          <span class="p-line">Cycles that take days instead of weeks, and answers while the question is still being asked.</span>
         </div>
         <div class="pitem" style="--accent:var(--violet)">
           <span class="p-mark" aria-hidden="true"></span>
-          <span class="p-word" data-en="Cheaper" data-fr="Moins coûteux">Cheaper</span>
-          <span class="p-line" data-en="More funds, vehicles and LP demands absorbed by the same team, without a hire each time."
-                data-fr="Plus de fonds, de véhicules et d’exigences LP absorbés par la même équipe, sans recruter à chaque fois.">More funds, vehicles and LP demands absorbed by the same team, without a hire each time.</span>
+          <span class="p-word">Cheaper</span>
+          <span class="p-line">More funds, vehicles and LP demands absorbed by the same team, without a hire each time.</span>
         </div>
         <div class="pitem" style="--accent:var(--teal)">
           <span class="p-mark" aria-hidden="true"></span>
-          <span class="p-word" data-en="More reliable" data-fr="Plus fiable">More reliable</span>
-          <span class="p-line" data-en="The same process every quarter, documented, with every figure traceable to its source."
-                data-fr="Le même processus chaque trimestre, documenté, avec chaque chiffre traçable jusqu’à sa source.">The same process every quarter, documented, with every figure traceable to its source.</span>
+          <span class="p-word">More reliable</span>
+          <span class="p-line">The same process every quarter, documented, with every figure traceable to its source.</span>
         </div>
       </div>
+
+      <figure class="shot">
+        <div class="shot-frame">
+          <div class="shot-bar">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="shot-title">Fund III — Portfolio overview</span>
+            <span class="shot-date">As of 31 Mar</span>
+          </div>
+          <div class="shot-body">
+
+            <div class="kpis">
+              <div class="kpi">
+                <span class="kpi-k">Net asset value</span>
+                <span class="kpi-v">€412.6m</span>
+                <span class="kpi-d">+4.1% vs Q4</span>
+              </div>
+              <div class="kpi">
+                <span class="kpi-k">TVPI</span>
+                <span class="kpi-v">2.31x</span>
+                <span class="kpi-d">+0.06x vs Q4</span>
+              </div>
+              <div class="kpi">
+                <span class="kpi-k">DPI</span>
+                <span class="kpi-v">0.84x</span>
+                <span class="kpi-d">2 exits to date</span>
+              </div>
+              <div class="kpi">
+                <span class="kpi-k">Net IRR</span>
+                <span class="kpi-v">18.4%</span>
+                <span class="kpi-d">since inception</span>
+              </div>
+            </div>
+
+            <div class="panels">
+              <div class="panel">
+                <div class="panel-h">
+                  <span class="panel-t">NAV by quarter</span>
+                  <span class="panel-s">€m</span>
+                </div>
+                <svg class="bars" viewBox="0 0 340 88" preserveAspectRatio="none" role="img" aria-label="Illustrative bar chart of net asset value by quarter">
+                  <g fill="#4033E0" opacity=".22">
+                    <rect x="4"   y="58" width="26" height="30" rx="3"/>
+                    <rect x="38"  y="52" width="26" height="36" rx="3"/>
+                    <rect x="72"  y="47" width="26" height="41" rx="3"/>
+                    <rect x="106" y="43" width="26" height="45" rx="3"/>
+                    <rect x="140" y="36" width="26" height="52" rx="3"/>
+                    <rect x="174" y="31" width="26" height="57" rx="3"/>
+                    <rect x="208" y="24" width="26" height="64" rx="3"/>
+                    <rect x="242" y="19" width="26" height="69" rx="3"/>
+                    <rect x="276" y="13" width="26" height="75" rx="3"/>
+                  </g>
+                  <rect x="310" y="6" width="26" height="82" rx="3" fill="#4033E0"/>
+                </svg>
+              </div>
+
+              <div class="panel">
+                <div class="panel-h">
+                  <span class="panel-t">Largest holdings</span>
+                  <span class="panel-s">MOIC</span>
+                </div>
+                <table class="tbl">
+                  <thead>
+                    <tr>
+                      <th>Company</th>
+                      <th class="hide-s">Sector</th>
+                      <th class="num">Value</th>
+                      <th class="num">MOIC</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td class="co">Meridian Health</td><td class="hide-s">Healthcare</td><td class="num">€78.4m</td><td class="num">3.1x</td></tr>
+                    <tr><td class="co">Kestrel Logistics</td><td class="hide-s">Industrials</td><td class="num">€61.2m</td><td class="num">2.4x</td></tr>
+                    <tr><td class="co">Orbis Software</td><td class="hide-s">Technology</td><td class="num">€55.9m</td><td class="num">2.9x</td></tr>
+                    <tr><td class="co">Lumen Energy</td><td class="hide-s">Energy</td><td class="num">€43.1m</td><td class="num">1.7x</td></tr>
+                    <tr><td class="co">Vantara Foods</td><td class="hide-s">Consumer</td><td class="num">€29.8m</td><td class="num">1.4x</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="srcs">
+              <span class="src">CRM reconciled</span>
+              <span class="src">Fund administrator reconciled</span>
+              <span class="src">Accounting reconciled</span>
+              <span class="src warn">2 exceptions awaiting review</span>
+            </div>
+
+          </div>
+        </div>
+        <figcaption class="shot-cap">Illustrative only — a fictional fund, with invented figures. Every number on a screen like this traces back to a source document, and anything the sources disagree on is flagged rather than silently averaged.</figcaption>
+      </figure>
     </div>
 
     <section class="div-top" style="margin-top:3.5rem">
-      <p class="eyebrow" data-en="The problem" data-fr="Le problème">The problem</p>
-      <h2 data-en="What this looks like on a Tuesday" data-fr="À quoi ça ressemble un mardi ordinaire">What this looks like on a Tuesday</h2>
+      <p class="eyebrow">The problem</p>
+      <h2>What this looks like on a Tuesday</h2>
       <ul class="stack">
-        <li data-en="Your quarterly LP report takes two weeks and three people."
-            data-fr="Votre reporting LP trimestriel prend deux semaines et trois personnes.">Your quarterly LP report takes two weeks and three people.</li>
-        <li data-en="Your CRM, your fund administrator and your accounting system disagree on the same number."
-            data-fr="Votre CRM, votre fund administrator et votre comptabilité ne sont pas d’accord sur le même chiffre.">Your CRM, your fund administrator and your accounting system disagree on the same number.</li>
-        <li data-en="An LP asks a question on a call and the answer goes out next week."
-            data-fr="Un LP pose une question en réunion, et la réponse part la semaine suivante.">An LP asks a question on a call and the answer goes out next week.</li>
-        <li data-en="Every AI pilot stalls, because the data underneath was never clean."
-            data-fr="Chaque pilote d’IA s’enlise, parce que la donnée en dessous n’a jamais été propre.">Every AI pilot stalls, because the data underneath was never clean.</li>
+        <li>Your quarterly LP report takes two weeks and three people.</li>
+        <li>Your CRM, your fund administrator and your accounting system disagree on the same number.</li>
+        <li>An LP asks a question on a call and the answer goes out next week.</li>
+        <li>Every AI pilot stalls, because the data underneath was never clean.</li>
       </ul>
-      <p class="aside" data-en="I’ve worked on this problem from the inside."
-         data-fr="J’ai travaillé sur ce problème de l’intérieur.">I’ve worked on this problem from the inside.</p>
+      <p class="aside">I’ve worked on this problem from the inside.</p>
     </section>
 
-    <section class="div-top">
-      <p class="eyebrow" data-en="Engagements" data-fr="Interventions">Engagements</p>
-      <h2 data-en="Defined pieces of work, not open-ended consulting" data-fr="Des chantiers définis, pas du conseil ouvert">Defined pieces of work, not open-ended consulting</h2>
+    <section class="div-top" id="services">
+      <p class="eyebrow">Engagements</p>
+      <h2>Defined pieces of work, not open-ended consulting</h2>
 
-      <p class="grouplab" data-en="Fixed scope, fixed price" data-fr="Périmètre fixe, prix fixe">Fixed scope, fixed price</p>
+      <p class="grouplab">Fixed scope, fixed price</p>
       <div class="cards cards-3">
 
         <article class="card" style="--accent:var(--indigo)">
-          <h3 data-en="Operations diagnostic" data-fr="Diagnostic opérationnel">Operations diagnostic</h3>
-          <span class="dur" data-en="One to two weeks" data-fr="Une à deux semaines">One to two weeks</span>
-          <p data-en="I map one recurring cycle end to end, cost it in hours, and rank what to fix by payback. You keep the written report and the roadmap, whether or not we work together afterwards."
-             data-fr="Je cartographie un cycle récurrent de bout en bout, je le chiffre en heures, et je classe les chantiers par retour sur investissement. Vous gardez le rapport écrit et la feuille de route, que nous travaillions ensemble ensuite ou non.">I map one recurring cycle end to end, cost it in hours, and rank what to fix by payback. You keep the written report and the roadmap, whether or not we work together afterwards.</p>
+          <h3>Operations diagnostic</h3>
+          <span class="dur">One to two weeks</span>
+          <p>I map one recurring cycle end to end, cost it in hours, and rank what to fix by payback. You keep the written report and the roadmap, whether or not we work together afterwards.</p>
         </article>
 
         <article class="card" style="--accent:var(--violet)">
-          <h3 data-en="Automation prototype" data-fr="Prototype d’automatisation">Automation prototype</h3>
-          <span class="dur" data-en="Three to four weeks · one process" data-fr="Trois à quatre semaines · un processus">Three to four weeks · one process</span>
-          <p data-en="A working version of one manual process, running on your real data. Not a slide deck — something your team can use at the next quarter-end, and enough evidence to decide whether to build it properly."
-             data-fr="Une version fonctionnelle d’un processus manuel, sur vos données réelles. Pas un slide — quelque chose que votre équipe peut utiliser dès la prochaine clôture, et de quoi décider s’il faut l’industrialiser.">A working version of one manual process, running on your real data. Not a slide deck — something your team can use at the next quarter-end, and enough evidence to decide whether to build it properly.</p>
+          <h3>Automation prototype</h3>
+          <span class="dur">Three to four weeks · one process</span>
+          <p>A working version of one manual process, running on your real data. Not a slide deck — something your team can use at the next quarter-end, and enough evidence to decide whether to build it properly.</p>
         </article>
 
         <article class="card" style="--accent:var(--teal)">
-          <h3 data-en="AI agents" data-fr="Agents IA">AI agents</h3>
-          <span class="dur" data-en="From eight weeks · per use case" data-fr="À partir de huit semaines · par cas d’usage">From eight weeks · per use case</span>
-          <p data-en="Agents that do the reading your team currently does by hand: portfolio company reports, data room documents, fund administrator statements. Structured output, with the source cited for every figure, so nothing leaves the building unchecked."
-             data-fr="Des agents qui font la lecture que votre équipe fait aujourd’hui à la main : reportings des participations, documents de data room, relevés du fund administrator. Une sortie structurée, avec la source citée pour chaque chiffre, pour que rien ne sorte sans contrôle.">Agents that do the reading your team currently does by hand: portfolio company reports, data room documents, fund administrator statements. Structured output, with the source cited for every figure, so nothing leaves the building unchecked.</p>
+          <h3>AI agents</h3>
+          <span class="dur">From eight weeks · per use case</span>
+          <p>Agents that do the reading your team currently does by hand: portfolio company reports, data room documents, fund administrator statements. Structured output, with the source cited for every figure, so nothing leaves the building unchecked.</p>
         </article>
 
       </div>
 
-      <p class="grouplab" data-en="Ongoing" data-fr="Dans la durée">Ongoing</p>
+      <p class="grouplab">Ongoing</p>
       <div class="cards">
 
         <article class="card" style="--accent:var(--indigo)">
-          <h3 data-en="Embedded with your team" data-fr="En renfort de votre équipe">Embedded with your team</h3>
-          <span class="dur" data-en="Project-based · your roadmap" data-fr="Au projet · votre feuille de route">Project-based · your roadmap</span>
-          <p data-en="You already have a data or IT team and a build in front of you. I join it — senior hands on your priorities, your tools, your standards — and leave when the work is done."
-             data-fr="Vous avez déjà une équipe data ou IT et un chantier devant vous. Je m’y intègre — un renfort senior sur vos priorités, vos outils, vos standards — et je pars quand c’est livré.">You already have a data or IT team and a build in front of you. I join it — senior hands on your priorities, your tools, your standards — and leave when the work is done.</p>
+          <h3>Embedded with your team</h3>
+          <span class="dur">Project-based · your roadmap</span>
+          <p>You already have a data or IT team and a build in front of you. I join it — senior hands on your priorities, your tools, your standards — and leave when the work is done.</p>
         </article>
 
         <article class="card" style="--accent:var(--violet)">
-          <h3 data-en="Fractional CTO" data-fr="CTO à temps partagé">Fractional CTO</h3>
-          <span class="dur" data-en="One or two days a week" data-fr="Un à deux jours par semaine">One or two days a week</span>
-          <p data-en="For firms that need the capability before they need the headcount. I own the technical direction, choose what to build and what to buy, and stay accountable for it."
-             data-fr="Pour les sociétés qui ont besoin de la compétence avant d’avoir besoin du poste. Je porte la direction technique, j’arbitre entre construire et acheter, et j’en réponds.">For firms that need the capability before they need the headcount. I own the technical direction, choose what to build and what to buy, and stay accountable for it.</p>
+          <h3>Fractional CTO</h3>
+          <span class="dur">One or two days a week</span>
+          <p>For firms that need the capability before they need the headcount. I own the technical direction, choose what to build and what to buy, and stay accountable for it.</p>
         </article>
 
       </div>
     </section>
 
-    <section class="div-top" id="work">
-      <p class="eyebrow" data-en="Method" data-fr="Méthode">Method</p>
-      <h2 data-en="Map, rebuild, hand over" data-fr="Cartographier, reconstruire, transmettre">Map, rebuild, hand over</h2>
+    <section class="div-top" id="method">
+      <p class="eyebrow">Method</p>
+      <h2>Map, rebuild, hand over</h2>
       <div class="steps">
         <div class="step">
           <span class="step-n">01</span>
-          <h3 data-en="Map" data-fr="Cartographier">Map</h3>
-          <p data-en="I sit with the people who do the work and follow the process as it really runs — including the spreadsheet nobody mentions in the meeting."
-             data-fr="Je m’assois avec ceux qui font le travail et je suis le processus tel qu’il se déroule réellement — y compris le fichier Excel que personne ne mentionne en réunion.">I sit with the people who do the work and follow the process as it really runs — including the spreadsheet nobody mentions in the meeting.</p>
+          <h3>Map</h3>
+          <p>I sit with the people who do the work and follow the process as it really runs — including the spreadsheet nobody mentions in the meeting.</p>
         </div>
         <div class="step">
           <span class="step-n">02</span>
-          <h3 data-en="Rebuild" data-fr="Reconstruire">Rebuild</h3>
-          <p data-en="Built on mainstream, well-supported tooling you can hire for, running on your own infrastructure. No proprietary platform, no licence to renew."
-             data-fr="Sur des technologies standard et largement adoptées, pour lesquelles vous pouvez recruter, et sur votre propre infrastructure. Pas de plateforme propriétaire, pas de licence à renouveler.">Built on mainstream, well-supported tooling you can hire for, running on your own infrastructure. No proprietary platform, no licence to renew.</p>
+          <h3>Rebuild</h3>
+          <p>Built on mainstream, well-supported tooling you can hire for, running on your own infrastructure. No proprietary platform, no licence to renew.</p>
         </div>
         <div class="step">
           <span class="step-n">03</span>
-          <h3 data-en="Hand over" data-fr="Transmettre">Hand over</h3>
-          <p data-en="Documentation, training and the code. Your team runs the process without me by the end of the engagement. I am replaceable by design."
-             data-fr="Documentation, formation et code. Votre équipe fait tourner le processus sans moi dès la fin de la mission. Je suis remplaçable par construction.">Documentation, training and the code. Your team runs the process without me by the end of the engagement. I am replaceable by design.</p>
+          <h3>Hand over</h3>
+          <p>Documentation, training and the code. Your team runs the process without me by the end of the engagement. I am replaceable by design.</p>
         </div>
       </div>
     </section>
   </main>
 </div>
 
-<div class="wrap">
+<div class="wrap" id="sample">
   <div class="dark">
     <div class="wrap">
-      <p class="eyebrow" data-en="Open source" data-fr="Open source">Open source</p>
-      <h2 data-en="A sample you can look at" data-fr="Un échantillon que vous pouvez consulter">A sample you can look at</h2>
-      <p class="lead" style="margin-top:1.4rem"
-         data-en="Client work stays private, so here is something that doesn’t. AMOS Core is an open-source project I’ve been working on: a data model for private markets, with a sample dashboard built on a fictional firm’s portfolio. It isn’t a product and it isn’t what I would deploy for you — it’s just a way to see how I model a portfolio and how I document what I build."
-         data-fr="Le travail client reste confidentiel, alors voici quelque chose qui ne l’est pas. AMOS Core est un projet open source sur lequel je travaille : un modèle de données pour les marchés privés, avec un dashboard d’exemple construit sur le portefeuille d’une société fictive. Ce n’est pas un produit, ni ce que je déploierais chez vous — c’est simplement une façon de voir comment je modélise un portefeuille et comment je documente ce que je construis.">Client work stays private, so here is something that doesn’t. AMOS Core is an open-source project I’ve been working on: a data model for private markets, with a sample dashboard built on a fictional firm’s portfolio. It isn’t a product and it isn’t what I would deploy for you — it’s just a way to see how I model a portfolio and how I document what I build.</p>
-      <p class="claim" data-en="Have a look before we speak."
-         data-fr="Jetez-y un œil avant qu’on se parle.">Have a look before we speak.</p>
+      <p class="eyebrow">Open source</p>
+      <h2>A sample you can look at</h2>
+      <p class="lead" style="margin-top:1.4rem">Client work stays private, so here is something that doesn’t. AMOS Core is an open-source project I’ve been working on: a data model for private markets, with a sample dashboard built on a fictional firm’s portfolio. It isn’t a product and it isn’t what I would deploy for you — it’s just a way to see how I model a portfolio and how I document what I build.</p>
       <div class="actions">
-        <a class="btn btn-light" href="https://demo.amos.tech" data-en="Open the live demo" data-fr="Ouvrir la démo">Open the live demo</a>
-        <a class="btn btn-ghost-light" href="https://github.com/open-amos/amos" data-en="Source on GitHub" data-fr="Le code sur GitHub">Source on GitHub</a>
+        <a class="btn btn-light" href="https://demo.amos.tech">Open the live demo</a>
+        <a class="btn btn-ghost-light" href="https://github.com/open-amos/amos">Source on GitHub</a>
       </div>
     </div>
   </div>
 </div>
 
 <div class="wrap">
-  <section>
-    <p class="eyebrow" data-en="Background" data-fr="Parcours">Background</p>
-    <h2 data-en="Who I am" data-fr="Qui je suis">Who I am</h2>
+  <section id="about">
+    <p class="eyebrow">Background</p>
+    <h2>Who I am</h2>
     <div class="bio">
-      <p data-en="I am a data and software engineer. I have worked with a range of clients across private markets — from a small private credit fund financing renewable energy projects in Africa to a private equity firm managing $30bn — building the internal tools their investment, operations and finance teams use every day."
-         data-fr="Je suis ingénieur data et logiciel. J’ai travaillé avec des clients très différents dans les marchés privés — d’un petit fonds de dette privée finançant des projets d’énergie renouvelable en Afrique à une société de capital-investissement gérant 30 milliards de dollars — en construisant les outils internes qu’utilisent au quotidien leurs équipes d’investissement, d’opérations et de finance.">I am a data and software engineer. I have worked with a range of clients across private markets — from a small private credit fund financing renewable energy projects in Africa to a private equity firm managing $30bn — building the internal tools their investment, operations and finance teams use every day.</p>
-      <p data-en="I work directly with the operations, finance and investment teams who use what I build. There is no delivery layer in between."
-         data-fr="Je travaille directement avec les équipes opérations, finance et investissement qui utilisent ce que je construis. Sans intermédiaire de production.">I work directly with the operations, finance and investment teams who use what I build. There is no delivery layer in between.</p>
-      <p class="refs" data-en="The projects themselves are confidential, but several clients are happy to speak about the work. Ask me for references on the call."
-         data-fr="Les projets eux-mêmes sont confidentiels, mais plusieurs clients acceptent volontiers d’en parler. Demandez-moi des références pendant l’échange.">The projects themselves are confidential, but several clients are happy to speak about the work. Ask me for references on the call.</p>
+      <p>I am a data and software engineer. I have worked with a range of clients across private markets — from a small private credit fund financing renewable energy projects in Africa to a private equity firm managing $30bn — building the internal tools their teams use every day.</p>
+      <p>I work directly with the operations, finance and investment teams who use what I build. There is no delivery layer in between.</p>
+      <p class="refs">The projects themselves are confidential, but several clients are happy to speak about the work. Ask me for references on the call.</p>
     </div>
   </section>
 
   <footer class="div-top">
-    <h2 data-en="Let’s start with your slowest process" data-fr="Commençons par votre processus le plus lent">Let’s start with your slowest process</h2>
-    <p class="lead" style="margin-top:1.2rem"
-       data-en="The first conversation is thirty minutes and costs nothing."
-       data-fr="La première conversation dure trente minutes et ne coûte rien.">The first conversation is thirty minutes and costs nothing.</p>
+    <h2>Let’s start with your slowest process</h2>
+    <p class="lead" style="margin-top:1.2rem">The first conversation is thirty minutes and costs nothing.</p>
     <div class="actions">
-      <a class="btn" href="https://calendar.app.google/4XwzG6Q6m8ZoAsHT8" data-en="Book a 30-minute call" data-fr="Réserver 30 minutes">Book a 30-minute call</a>
+      <a class="btn" href="https://calendar.app.google/4XwzG6Q6m8ZoAsHT8">Book a 30-minute call</a>
     </div>
-    <div class="links">
-      <a href="mailto:benjamin@amos.tech">benjamin@amos.tech</a>
-    </div>
+    <p class="contact"><a href="mailto:benjamin@amos.tech">benjamin@amos.tech</a></p>
   </footer>
 </div>
-
-<script>
-(function(){
-  function apply(l){
-    document.documentElement.lang = l;
-    document.querySelectorAll("[data-en]").forEach(function(el){
-      var v = el.getAttribute("data-" + l);
-      if(v !== null) el.textContent = v;
-    });
-    document.querySelectorAll("[data-en-html]").forEach(function(el){
-      var v = el.getAttribute("data-" + l + "-html");
-      if(v !== null) el.innerHTML = v;
-    });
-    document.querySelectorAll(".lang button").forEach(function(b){
-      b.setAttribute("aria-pressed", b.dataset.lang === l ? "true" : "false");
-    });
-  }
-  document.querySelectorAll(".lang button").forEach(function(b){
-    b.addEventListener("click", function(){ apply(b.dataset.lang); });
-  });
-})();
-</script>
 
 </body>
 </html>
