@@ -1,344 +1,66 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Benjamin Rey — Fractional CTO for private equity and private credit</title>
-<meta name="description" content="Fractional CTO and senior data &amp; software engineer. I build the systems that make fund operations faster, cheaper and more reliable.">
+<title>Benjamin Rey — Consultant Data & Ingénierie logicielle, marchés privés</title>
+<meta name="description" content="Consultant en data et ingénierie logicielle pour les marchés privés : outils de gestion de portefeuille, intégration de systèmes, données, reporting et IA.">
+<link rel="canonical" href="https://benjaminrey.com/">
+<link rel="alternate" hreflang="fr" href="https://benjaminrey.com/">
+<link rel="alternate" hreflang="en" href="https://benjaminrey.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://benjaminrey.com/">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --canvas:#F6F4FD;
-    --card:#FFFFFF;
-    --ink:#14113A;
-    --ink-soft:#5A5580;
-    --line:#E2DEF4;
-    --indigo:#4033E0;
-    --violet:#8B31D8;
-    --teal:#009E9A;
-    --amber:#F0A415;
-    --amber-soft:#FFC24B;
-    --measure:66rem;
-  }
-  *{box-sizing:border-box;}
-  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
-  body{
-    margin:0;background:var(--canvas);color:var(--ink);
-    font-family:"Instrument Sans",system-ui,sans-serif;
-    font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;
-  }
-  .wrap{max-width:var(--measure);margin:0 auto;padding:0 1.75rem;}
-  a{color:inherit;}
-  :focus-visible{outline:2.5px solid var(--indigo);outline-offset:3px;border-radius:2px;}
-
-  h1,h2,h3{
-    font-family:"Bricolage Grotesque","Instrument Sans",sans-serif;
-    font-weight:700;letter-spacing:-.028em;margin:0;line-height:1.06;
-  }
-  h1{font-size:clamp(2.15rem,5.8vw,3.7rem);}
-  h2{font-size:clamp(1.65rem,3.4vw,2.35rem);line-height:1.1;}
-  h3{font-size:1.16rem;letter-spacing:-.018em;line-height:1.25;}
-  p{margin:0 0 1.1rem;}
-  .lead{font-size:1.11rem;color:var(--ink-soft);max-width:43rem;}
-
-  .eyebrow{
-    font-family:"JetBrains Mono",monospace;font-size:.7rem;font-weight:500;
-    letter-spacing:.16em;text-transform:uppercase;color:var(--indigo);
-    margin:0 0 1.1rem;display:flex;align-items:center;gap:.6rem;
-  }
-  .eyebrow::before{content:"";width:1.6rem;height:2px;background:var(--indigo);border-radius:2px;}
-
-  /* ---------- sticky top bar ---------- */
-  .nav{
-    position:sticky;top:0;z-index:50;
-    background:rgba(246,244,253,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-    border-bottom:1px solid var(--line);
-  }
-  .nav-in{display:flex;align-items:center;gap:1.25rem;padding-top:.8rem;padding-bottom:.8rem;}
-  .nav-brand{
-    text-decoration:none;font-weight:600;font-size:.95rem;letter-spacing:-.015em;
-    margin-right:auto;line-height:1.2;white-space:nowrap;
-  }
-  .nav-brand span{display:block;font-weight:400;font-size:.7rem;color:var(--ink-soft);letter-spacing:.01em;}
-  .nav-links{display:none;gap:1.6rem;font-size:.9rem;}
-  @media(min-width:900px){.nav-links{display:flex;}}
-  .nav-links a{
-    text-decoration:none;color:var(--ink-soft);padding-bottom:3px;
-    border-bottom:1.5px solid transparent;transition:color .15s,border-color .15s;
-  }
-  .nav-links a:hover{color:var(--indigo);border-bottom-color:var(--indigo);}
-  .nav-cta{
-    display:inline-block;text-decoration:none;white-space:nowrap;
-    font-size:.85rem;font-weight:600;padding:.52rem 1.05rem;border-radius:999px;
-    background:var(--indigo);color:#fff;transition:box-shadow .16s,transform .16s;
-  }
-  .nav-cta:hover{transform:translateY(-1px);box-shadow:0 7px 18px -7px rgba(64,51,224,.6);}
-  [id]{scroll-margin-top:5.25rem;}
-
-  /* ---------- hero ---------- */
-  .hero{padding-top:3.5rem;}
-  .hero h1{max-width:18ch;}
-  .hl{
-    background-image:linear-gradient(transparent 62%,var(--amber-soft) 62%);
-    background-repeat:no-repeat;padding:0 .06em;
-  }
-  .hero .lead{margin-top:1.7rem;}
-  .actions{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:2rem;}
-  .btn{
-    display:inline-block;text-decoration:none;font-size:.94rem;font-weight:600;
-    padding:.8rem 1.45rem;border-radius:999px;border:1.5px solid var(--indigo);
-    background:var(--indigo);color:#fff;transition:transform .16s,box-shadow .16s,background .16s;
-  }
-  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px -8px rgba(64,51,224,.55);}
-  .btn-light{background:#fff;color:var(--ink);border-color:#fff;}
-  .btn-light:hover{box-shadow:0 8px 22px -8px rgba(0,0,0,.5);}
-  .btn-ghost-light{background:transparent;color:#fff;border-color:rgba(255,255,255,.4);}
-  .btn-ghost-light:hover{background:rgba(255,255,255,.1);box-shadow:none;}
-
-  /* ---------- promise strip ---------- */
-  .promise{
-    display:grid;gap:1.5rem;margin:3.5rem 0 0;padding:2rem 0 0;border-top:1px solid var(--line);
-  }
-  @media(min-width:760px){
-    .promise{grid-template-columns:repeat(3,1fr);gap:0;}
-    .pitem{padding:0 2rem;border-left:1px solid var(--line);}
-    .pitem:first-child{padding-left:0;border-left:none;}
-    .pitem:last-child{padding-right:0;}
-  }
-  .p-mark{display:block;width:1.6rem;height:1.6rem;border-radius:7px;background:var(--accent);margin-bottom:.85rem;}
-  .p-word{
-    display:block;font-family:"Bricolage Grotesque",sans-serif;font-weight:700;
-    font-size:1.28rem;letter-spacing:-.025em;color:var(--accent);margin-bottom:.2rem;
-  }
-  .p-line{display:block;font-size:.98rem;color:var(--ink-soft);line-height:1.45;}
-
-
-  /* ---------- mock dashboard ---------- */
-  .shot{margin:4rem 0 0;}
-  .shot-frame{
-    background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;
-    box-shadow:0 32px 64px -34px rgba(20,17,58,.45),0 4px 14px -8px rgba(20,17,58,.12);
-  }
-  .shot-bar{
-    display:flex;align-items:center;gap:.7rem;padding:.7rem 1rem;
-    border-bottom:1px solid var(--line);background:#FBFAFE;
-  }
-  .dots{display:flex;gap:.32rem;}
-  .dots i{width:.5rem;height:.5rem;border-radius:50%;background:var(--line);display:block;}
-  .shot-title{font-size:.78rem;font-weight:600;letter-spacing:-.01em;}
-  .shot-date{
-    margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:.62rem;
-    letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);
-  }
-  .shot-body{padding:1.1rem;}
-
-  .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem;}
-  @media(min-width:620px){.kpis{grid-template-columns:repeat(4,1fr);}}
-  .kpi{background:#FBFAFE;border:1px solid var(--line);border-radius:10px;padding:.75rem .85rem;}
-  .kpi-k{
-    display:block;font-family:"JetBrains Mono",monospace;font-size:.56rem;letter-spacing:.13em;
-    text-transform:uppercase;color:var(--ink-soft);margin-bottom:.3rem;
-  }
-  .kpi-v{
-    display:block;font-family:"Bricolage Grotesque",sans-serif;font-weight:700;
-    font-size:1.32rem;letter-spacing:-.03em;line-height:1;
-  }
-  .kpi-d{display:block;font-size:.66rem;color:var(--teal);margin-top:.28rem;font-weight:500;}
-
-  .panels{display:grid;gap:.6rem;margin-top:.6rem;}
-  @media(min-width:760px){.panels{grid-template-columns:1.15fr 1fr;}}
-  .panel{background:#FBFAFE;border:1px solid var(--line);border-radius:10px;padding:.85rem;}
-  .panel-h{
-    display:flex;align-items:baseline;justify-content:space-between;gap:.6rem;margin-bottom:.75rem;
-  }
-  .panel-t{font-size:.76rem;font-weight:600;}
-  .panel-s{font-family:"JetBrains Mono",monospace;font-size:.58rem;letter-spacing:.1em;
-    text-transform:uppercase;color:var(--ink-soft);}
-  .bars{display:block;width:100%;height:88px;}
-
-  .tbl{width:100%;border-collapse:collapse;font-size:.72rem;}
-  .tbl th{
-    text-align:left;font-family:"JetBrains Mono",monospace;font-size:.55rem;letter-spacing:.12em;
-    text-transform:uppercase;color:var(--ink-soft);font-weight:500;padding:0 0 .5rem;
-  }
-  .tbl td{padding:.42rem 0;border-top:1px solid var(--line);}
-  .tbl .num{text-align:right;font-family:"JetBrains Mono",monospace;font-variant-numeric:tabular-nums;}
-  .tbl .co{font-weight:600;}
-  @media(max-width:520px){.tbl .hide-s{display:none;}}
-
-  .srcs{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.7rem;}
-  .src{
-    display:inline-flex;align-items:center;gap:.32rem;font-size:.64rem;color:var(--ink-soft);
-    background:#fff;border:1px solid var(--line);border-radius:999px;padding:.24rem .6rem;
-  }
-  .src::before{content:"";width:.38rem;height:.38rem;border-radius:50%;background:var(--teal);}
-  .src.warn::before{background:var(--amber);}
-  .shot-cap{margin:1.1rem 0 0;font-size:.9rem;color:var(--ink-soft);max-width:42rem;}
-
-  /* ---------- sections ---------- */
-  section{padding:4.75rem 0;}
-  .div-top{border-top:1px solid var(--line);}
-
-  .stack{margin:2.2rem 0 0;padding:0;max-width:46rem;}
-  .stack li{
-    list-style:none;padding:.95rem 0 .95rem 1.9rem;border-bottom:1px solid var(--line);
-    position:relative;font-size:1.05rem;
-  }
-  .stack li::before{
-    content:"";position:absolute;left:0;top:1.55rem;width:.72rem;height:.72rem;
-    border-radius:3px;background:var(--teal);
-  }
-  .aside{
-    font-family:"Bricolage Grotesque",sans-serif;font-weight:600;letter-spacing:-.02em;
-    font-size:1.4rem;line-height:1.25;margin:2.2rem 0 0;max-width:34rem;color:var(--indigo);
-  }
-
-  .cards{display:grid;gap:1rem;margin-top:1.4rem;}
-  .grouplab{
-    font-family:"JetBrains Mono",monospace;font-size:.66rem;font-weight:500;
-    letter-spacing:.15em;text-transform:uppercase;color:var(--ink-soft);
-    margin:2.5rem 0 0;display:flex;align-items:center;gap:.8rem;
-  }
-  .grouplab::after{content:"";flex:1;height:1px;background:var(--line);}
-  @media(min-width:780px){
-    .cards{grid-template-columns:1fr 1fr;}
-    .cards-3{grid-template-columns:repeat(3,1fr);}
-  }
-  .card{
-    background:var(--card);border:1px solid var(--line);border-radius:14px;
-    padding:1.55rem 1.5rem;position:relative;overflow:hidden;transition:transform .18s,box-shadow .18s;
-  }
-  .card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--accent,var(--indigo));}
-  .card:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(20,17,58,.45);}
-  .card .dur{
-    font-family:"JetBrains Mono",monospace;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--accent,var(--indigo));display:block;margin:.35rem 0 .8rem;
-  }
-  .card p{margin:.65rem 0 0;font-size:.97rem;color:var(--ink-soft);}
-
-  .steps{margin-top:2.5rem;display:grid;gap:1.8rem;}
-  @media(min-width:780px){.steps{grid-template-columns:repeat(3,1fr);gap:2.4rem;}}
-  .step-n{
-    font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:2.1rem;letter-spacing:-.04em;
-    color:var(--indigo);display:block;line-height:1;margin-bottom:.65rem;
-  }
-  .step p{margin:.5rem 0 0;font-size:.97rem;color:var(--ink-soft);}
-
-  /* ---------- dark band ---------- */
-  .dark{background:var(--ink);color:#EFEDFB;border-radius:20px;margin:1rem 0;padding:3.5rem 0;}
-  .dark .wrap{padding:0 2.25rem;}
-  .dark .eyebrow{color:var(--amber-soft);}
-  .dark .eyebrow::before{background:var(--amber-soft);}
-  .dark .lead{color:rgba(239,237,251,.72);}
-  .claim{
-    font-family:"Bricolage Grotesque",sans-serif;font-weight:700;letter-spacing:-.028em;
-    font-size:clamp(1.4rem,3vw,1.95rem);line-height:1.15;margin:1.5rem 0 0;max-width:26ch;
-    color:var(--amber-soft);
-  }
-
-  .bio{max-width:42rem;margin-top:2rem;}
-  .bio p{font-size:1.05rem;}
-  .refs{
-    font-size:.95rem;color:var(--ink-soft);border-left:3px solid var(--teal);
-    padding:.15rem 0 .15rem 1rem;margin-top:1.6rem;
-  }
-
-  footer{padding:4.5rem 0 4rem;}
-  .contact{margin-top:2.2rem;font-size:.95rem;}
-  .contact a{color:var(--ink-soft);text-decoration:none;border-bottom:1.5px solid var(--line);padding-bottom:2px;}
-  .contact a:hover{color:var(--indigo);border-color:var(--indigo);}
-
-  @media(prefers-reduced-motion:reduce){*{transition:none!important;}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="wrap">
 
-<nav class="nav">
-  <div class="wrap nav-in">
-    <a class="nav-brand" href="#top">Benjamin Rey<span>Fractional CTO — Data &amp; software engineer</span></a>
-    <div class="nav-links">
-      <a href="#services">Services</a>
-      <a href="#method">Method</a>
-      <a href="#sample">Work sample</a>
-      <a href="#about">About</a>
-    </div>
-    <a class="nav-cta" href="https://calendar.app.google/4XwzG6Q6m8ZoAsHT8">Book a call</a>
-  </div>
-</nav>
+  <header class="top">
+    <span class="name">Benjamin Rey</span>
+    <nav class="lang" aria-label="Langue">
+      <span aria-current="true">FR</span>
+      <a href="en/index.html" lang="en" hreflang="en">EN</a>
+    </nav>
+    <a class="btn btn-s" href="https://calendar.app.google/4XwzG6Q6m8ZoAsHT8">Prendre rendez-vous</a>
+  </header>
 
-<div class="wrap" id="top">
   <main>
 
     <div class="hero">
-      <h1>I build the systems that make <span class="hl">fund operations</span> faster, cheaper and more reliable.</h1>
-      <p class="lead">Fractional CTO and senior engineer for private equity and private credit firms. I take the manual work out of the processes your team repeats every quarter.</p>
-      <div class="actions">
-        <a class="btn" href="https://calendar.app.google/4XwzG6Q6m8ZoAsHT8">Book a 30-minute call</a>
-      </div>
-
-      <div class="promise">
-        <div class="pitem" style="--accent:var(--indigo)">
-          <span class="p-mark" aria-hidden="true"></span>
-          <span class="p-word">Faster</span>
-          <span class="p-line">Cycles that take days instead of weeks, and answers while the question is still being asked.</span>
-        </div>
-        <div class="pitem" style="--accent:var(--violet)">
-          <span class="p-mark" aria-hidden="true"></span>
-          <span class="p-word">Cheaper</span>
-          <span class="p-line">More funds, vehicles and LP demands absorbed by the same team, without a hire each time.</span>
-        </div>
-        <div class="pitem" style="--accent:var(--teal)">
-          <span class="p-mark" aria-hidden="true"></span>
-          <span class="p-word">More reliable</span>
-          <span class="p-line">The same process every quarter, documented, with every figure traceable to its source.</span>
-        </div>
-      </div>
+      <p class="role">Consultant Data &amp; Ingénierie logicielle · Marchés privés</p>
+      <h1>Data, logiciel &amp; IA pour les marchés privés</h1>
+      <p class="sub">Je conçois et développe des plateformes de données, des solutions logicielles et des capacités d'IA pour le private equity, le venture capital et la dette privée.</p>
+      <a class="btn" href="https://calendar.app.google/4XwzG6Q6m8ZoAsHT8">Prendre rendez-vous</a>
 
       <figure class="shot">
-        <div class="shot-frame">
-          <div class="shot-bar">
+        <div class="frame">
+          <div class="frame-bar">
             <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="shot-title">Fund III — Portfolio overview</span>
-            <span class="shot-date">As of 31 Mar</span>
+            <span class="frame-title">Fonds III — Vue d'ensemble du portefeuille</span>
+            <span class="frame-date">Au 31 mars</span>
           </div>
-          <div class="shot-body">
+          <div class="frame-body">
 
             <div class="kpis">
-              <div class="kpi">
-                <span class="kpi-k">Net asset value</span>
-                <span class="kpi-v">€412.6m</span>
-                <span class="kpi-d">+4.1% vs Q4</span>
-              </div>
-              <div class="kpi">
-                <span class="kpi-k">TVPI</span>
-                <span class="kpi-v">2.31x</span>
-                <span class="kpi-d">+0.06x vs Q4</span>
-              </div>
-              <div class="kpi">
-                <span class="kpi-k">DPI</span>
-                <span class="kpi-v">0.84x</span>
-                <span class="kpi-d">2 exits to date</span>
-              </div>
-              <div class="kpi">
-                <span class="kpi-k">Net IRR</span>
-                <span class="kpi-v">18.4%</span>
-                <span class="kpi-d">since inception</span>
-              </div>
+              <div class="kpi" style="--c:var(--accent)"><span class="k">Actif net</span><span class="v">412,6 M€</span><span class="d">+4,1 % vs T4</span></div>
+              <div class="kpi" style="--c:var(--violet)"><span class="k">TVPI</span><span class="v">2,31x</span><span class="d">+0,06x vs T4</span></div>
+              <div class="kpi" style="--c:var(--teal)"><span class="k">DPI</span><span class="v">0,84x</span><span class="d">2 cessions à date</span></div>
+              <div class="kpi" style="--c:var(--amber)"><span class="k">TRI net</span><span class="v">18,4 %</span><span class="d">depuis l'origine</span></div>
             </div>
 
             <div class="panels">
               <div class="panel">
-                <div class="panel-h">
-                  <span class="panel-t">NAV by quarter</span>
-                  <span class="panel-s">€m</span>
-                </div>
-                <svg class="bars" viewBox="0 0 340 88" preserveAspectRatio="none" role="img" aria-label="Illustrative bar chart of net asset value by quarter">
-                  <g fill="#4033E0" opacity=".22">
-                    <rect x="4"   y="58" width="26" height="30" rx="3"/>
-                    <rect x="38"  y="52" width="26" height="36" rx="3"/>
-                    <rect x="72"  y="47" width="26" height="41" rx="3"/>
+                <div class="panel-h"><span class="panel-t">Actif net par trimestre</span><span class="panel-s">M€</span></div>
+                <svg class="bars" viewBox="0 0 340 88" preserveAspectRatio="none" role="img" aria-label="Graphique illustratif de l'actif net par trimestre">
+                  <g class="past" fill="currentColor">
+                    <rect x="4" y="58" width="26" height="30" rx="3"/>
+                    <rect x="38" y="52" width="26" height="36" rx="3"/>
+                    <rect x="72" y="47" width="26" height="41" rx="3"/>
                     <rect x="106" y="43" width="26" height="45" rx="3"/>
                     <rect x="140" y="36" width="26" height="52" rx="3"/>
                     <rect x="174" y="31" width="26" height="57" rx="3"/>
@@ -346,163 +68,155 @@
                     <rect x="242" y="19" width="26" height="69" rx="3"/>
                     <rect x="276" y="13" width="26" height="75" rx="3"/>
                   </g>
-                  <rect x="310" y="6" width="26" height="82" rx="3" fill="#4033E0"/>
+                  <rect x="310" y="6" width="26" height="82" rx="3" fill="currentColor"/>
                 </svg>
               </div>
 
               <div class="panel">
-                <div class="panel-h">
-                  <span class="panel-t">Largest holdings</span>
-                  <span class="panel-s">MOIC</span>
-                </div>
+                <div class="panel-h"><span class="panel-t">Principales participations</span><span class="panel-s">MOIC</span></div>
                 <table class="tbl">
                   <thead>
-                    <tr>
-                      <th>Company</th>
-                      <th class="hide-s">Sector</th>
-                      <th class="num">Value</th>
-                      <th class="num">MOIC</th>
-                    </tr>
+                    <tr><th>Société</th><th class="hide-s">Secteur</th><th class="num">Valeur</th><th class="num">MOIC</th></tr>
                   </thead>
                   <tbody>
-                    <tr><td class="co">Meridian Health</td><td class="hide-s">Healthcare</td><td class="num">€78.4m</td><td class="num">3.1x</td></tr>
-                    <tr><td class="co">Kestrel Logistics</td><td class="hide-s">Industrials</td><td class="num">€61.2m</td><td class="num">2.4x</td></tr>
-                    <tr><td class="co">Orbis Software</td><td class="hide-s">Technology</td><td class="num">€55.9m</td><td class="num">2.9x</td></tr>
-                    <tr><td class="co">Lumen Energy</td><td class="hide-s">Energy</td><td class="num">€43.1m</td><td class="num">1.7x</td></tr>
-                    <tr><td class="co">Vantara Foods</td><td class="hide-s">Consumer</td><td class="num">€29.8m</td><td class="num">1.4x</td></tr>
+                    <tr><td>Meridian Health</td><td class="hide-s">Santé</td><td class="num">78,4 M€</td><td class="num">3,1x</td></tr>
+                    <tr><td>Kestrel Logistics</td><td class="hide-s">Industrie</td><td class="num">61,2 M€</td><td class="num">2,4x</td></tr>
+                    <tr><td>Orbis Software</td><td class="hide-s">Technologie</td><td class="num">55,9 M€</td><td class="num">2,9x</td></tr>
+                    <tr><td>Lumen Energy</td><td class="hide-s">Énergie</td><td class="num">43,1 M€</td><td class="num">1,7x</td></tr>
+                    <tr><td>Vantara Foods</td><td class="hide-s">Consommation</td><td class="num">29,8 M€</td><td class="num">1,4x</td></tr>
                   </tbody>
                 </table>
               </div>
             </div>
 
             <div class="srcs">
-              <span class="src">CRM reconciled</span>
-              <span class="src">Fund administrator reconciled</span>
-              <span class="src">Accounting reconciled</span>
-              <span class="src warn">2 exceptions awaiting review</span>
+              <span class="src">CRM rapproché</span>
+              <span class="src">Administrateur de fonds rapproché</span>
+              <span class="src">Comptabilité rapprochée</span>
+              <span class="src warn">2 écarts à revoir</span>
             </div>
 
           </div>
         </div>
-        <figcaption class="shot-cap">Illustrative only — a fictional fund, with invented figures. Every number on a screen like this traces back to a source document, and anything the sources disagree on is flagged rather than silently averaged.</figcaption>
+        <figcaption>Illustration : fonds fictif, chiffres inventés.</figcaption>
       </figure>
     </div>
 
-    <section class="div-top" style="margin-top:3.5rem">
-      <p class="eyebrow">The problem</p>
-      <h2>What this looks like on a Tuesday</h2>
-      <ul class="stack">
-        <li>Your quarterly LP report takes two weeks and three people.</li>
-        <li>Your CRM, your fund administrator and your accounting system disagree on the same number.</li>
-        <li>An LP asks a question on a call and the answer goes out next week.</li>
-        <li>Every AI pilot stalls, because the data underneath was never clean.</li>
-      </ul>
-      <p class="aside">I’ve worked on this problem from the inside.</p>
-    </section>
-
-    <section class="div-top" id="services">
-      <p class="eyebrow">Engagements</p>
-      <h2>Defined pieces of work, not open-ended consulting</h2>
-
-      <p class="grouplab">Fixed scope, fixed price</p>
-      <div class="cards cards-3">
-
-        <article class="card" style="--accent:var(--indigo)">
-          <h3>Operations diagnostic</h3>
-          <span class="dur">One to two weeks</span>
-          <p>I map one recurring cycle end to end, cost it in hours, and rank what to fix by payback. You keep the written report and the roadmap, whether or not we work together afterwards.</p>
-        </article>
-
-        <article class="card" style="--accent:var(--violet)">
-          <h3>Automation prototype</h3>
-          <span class="dur">Three to four weeks · one process</span>
-          <p>A working version of one manual process, running on your real data. Not a slide deck — something your team can use at the next quarter-end, and enough evidence to decide whether to build it properly.</p>
-        </article>
-
-        <article class="card" style="--accent:var(--teal)">
-          <h3>AI agents</h3>
-          <span class="dur">From eight weeks · per use case</span>
-          <p>Agents that do the reading your team currently does by hand: portfolio company reports, data room documents, fund administrator statements. Structured output, with the source cited for every figure, so nothing leaves the building unchecked.</p>
-        </article>
-
-      </div>
-
-      <p class="grouplab">Ongoing</p>
+    <section>
+      <h2>Domaines d'intervention</h2>
       <div class="cards">
 
-        <article class="card" style="--accent:var(--indigo)">
-          <h3>Embedded with your team</h3>
-          <span class="dur">Project-based · your roadmap</span>
-          <p>You already have a data or IT team and a build in front of you. I join it — senior hands on your priorities, your tools, your standards — and leave when the work is done.</p>
+        <article class="card" style="--c:var(--accent)">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></span>
+          <h3>Outils de gestion de portefeuille</h3>
+          <p>Développement et évolution d'applications métier, de l'analyse des besoins au développement full-stack.</p>
+          <div class="tags"><span>C# / ASP.NET</span><span>SQL Server</span><span>Angular</span><span>PHP / Laravel</span><span>PostgreSQL</span><span>Python</span></div>
         </article>
 
-        <article class="card" style="--accent:var(--violet)">
-          <h3>Fractional CTO</h3>
-          <span class="dur">One or two days a week</span>
-          <p>For firms that need the capability before they need the headcount. I own the technical direction, choose what to build and what to buy, and stay accountable for it.</p>
+        <article class="card" style="--c:var(--violet)">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M7.3 10.9l9.4-4.7M7.3 13.1l9.4 4.7"/></svg></span>
+          <h3>Intégration de systèmes</h3>
+          <p>Interfaçage et échanges de données entre applications, systèmes de gestion, entrepôt de données et outils de reporting.</p>
+          <div class="tags"><span>eFront Invest</span><span>eFront PM</span><span>Affinity</span></div>
+        </article>
+
+        <article class="card" style="--c:var(--teal)">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v6.5c0 1.7 3.6 3 8 3s8-1.3 8-3V5.5M4 12v6.5c0 1.7 3.6 3 8 3s8-1.3 8-3V12"/></svg></span>
+          <h3>Données</h3>
+          <p>Modélisation, entrepôt de données, pipelines de transformation, qualité et traçabilité.</p>
+          <div class="tags"><span>SQL</span><span>dbt</span><span>Snowflake</span></div>
+        </article>
+
+        <article class="card" style="--c:var(--amber)">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+          <h3>Reporting &amp; BI</h3>
+          <p>Tableaux de bord, reporting de portefeuille et réglementaire, indicateurs de performance.</p>
+        </article>
+
+        <article class="card" style="--c:var(--accent)">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg></span>
+          <h3>IA</h3>
+          <p>Solutions d'IA appuyées sur des données structurées.</p>
+          <div class="tags"><span>LLMs</span><span>RAG</span><span>Agents</span><span>MCP</span><span>Couche sémantique</span></div>
         </article>
 
       </div>
     </section>
 
-    <section class="div-top" id="method">
-      <p class="eyebrow">Method</p>
-      <h2>Map, rebuild, hand over</h2>
-      <div class="steps">
-        <div class="step">
-          <span class="step-n">01</span>
-          <h3>Map</h3>
-          <p>I sit with the people who do the work and follow the process as it really runs — including the spreadsheet nobody mentions in the meeting.</p>
+    <section>
+      <div class="band">
+        <h2>Open source</h2>
+        <h3>AMOS — Une architecture de données open source pour les marchés privés</h3>
+        <p>J'ai développé AMOS comme un projet open source visant à explorer la structuration et la centralisation des données des fonds de private equity et de dette privée. Le projet illustre comment des données provenant de sources hétérogènes peuvent être harmonisées au sein d'un modèle commun, afin de faciliter la production de reporting, l'analyse de portefeuille et les futurs usages de l'IA.</p>
+
+        <div class="flow">
+          <div class="node">
+            <span class="node-l">Sources de données</span>
+            <ul style="--c:#a4abc9">
+              <li>CRM</li>
+              <li>Outils de gestion</li>
+              <li>Administrateurs de fonds</li>
+              <li>Fichiers Excel</li>
+            </ul>
+          </div>
+          <span class="arrow" aria-hidden="true"></span>
+          <div class="node core">
+            <span class="node-l">Modèle de données &amp; pipeline</span>
+            <ul style="--c:#b48cff">
+              <li>Modèle de données de portefeuille</li>
+              <li>Indicateurs de performance</li>
+              <li>Transformations dbt / SQL</li>
+            </ul>
+          </div>
+          <span class="arrow" aria-hidden="true"></span>
+          <div class="node">
+            <span class="node-l">Applications possibles</span>
+            <ul style="--c:#3fd0c3">
+              <li>Reporting</li>
+              <li>Analyses &amp; tableaux de bord</li>
+              <li>Agents IA</li>
+            </ul>
+          </div>
         </div>
-        <div class="step">
-          <span class="step-n">02</span>
-          <h3>Rebuild</h3>
-          <p>Built on mainstream, well-supported tooling you can hire for, running on your own infrastructure. No proprietary platform, no licence to renew.</p>
-        </div>
-        <div class="step">
-          <span class="step-n">03</span>
-          <h3>Hand over</h3>
-          <p>Documentation, training and the code. Your team runs the process without me by the end of the engagement. I am replaceable by design.</p>
-        </div>
+
+        <p class="stack">PostgreSQL · SQL Server · Snowflake · BigQuery · Docker</p>
+        <p class="more"><a href="https://github.com/open-amos">github.com/open-amos</a></p>
       </div>
     </section>
+
+    <section class="method">
+      <h2>Méthode</h2>
+      <h3 class="method-t">Entre métier et technique, du cadrage à la mise en production.</h3>
+      <ol class="steps">
+          <li style="--c:var(--accent)">
+            <span class="step-n">01</span>
+            <h4>Cadrage</h4>
+            <p>Analyse des besoins avec les équipes métier, cadrage fonctionnel et spécifications.</p>
+          </li>
+          <li style="--c:var(--violet)">
+            <span class="step-n">02</span>
+            <h4>Conception</h4>
+            <p>Modèle de données, architecture et intégration dans l'écosystème existant.</p>
+          </li>
+          <li style="--c:var(--teal)">
+            <span class="step-n">03</span>
+            <h4>Mise en œuvre</h4>
+            <p>Développement, recette avec les équipes métier et mise en production.</p>
+          </li>
+      </ol>
+      <div class="cta">
+        <p>Un projet à cadrer ou à développer ? Parlons-en.</p>
+        <a class="btn" href="https://calendar.app.google/4XwzG6Q6m8ZoAsHT8">Prendre rendez-vous</a>
+      </div>
+    </section>
+
   </main>
-</div>
 
-<div class="wrap" id="sample">
-  <div class="dark">
-    <div class="wrap">
-      <p class="eyebrow">Open source</p>
-      <h2>A sample you can look at</h2>
-      <p class="lead" style="margin-top:1.4rem">Client work stays private, so here is something that doesn’t. AMOS Core is an open-source project I’ve been working on: a data model for private markets, with a sample dashboard built on a fictional firm’s portfolio. It isn’t a product and it isn’t what I would deploy for you — it’s just a way to see how I model a portfolio and how I document what I build.</p>
-      <div class="actions">
-        <a class="btn btn-light" href="https://demo.amos.tech">Open the live demo</a>
-        <a class="btn btn-ghost-light" href="https://github.com/open-amos/amos">Source on GitHub</a>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="wrap">
-  <section id="about">
-    <p class="eyebrow">Background</p>
-    <h2>Who I am</h2>
-    <div class="bio">
-      <p>I am a data and software engineer. I have worked with a range of clients across private markets — from a small private credit fund financing renewable energy projects in Africa to a private equity firm managing $30bn — building the internal tools their teams use every day.</p>
-      <p>I work directly with the operations, finance and investment teams who use what I build. There is no delivery layer in between.</p>
-      <p class="refs">The projects themselves are confidential, but several clients are happy to speak about the work. Ask me for references on the call.</p>
-    </div>
-  </section>
-
-  <footer class="div-top">
-    <h2>Let’s start with your slowest process</h2>
-    <p class="lead" style="margin-top:1.2rem">The first conversation is thirty minutes and costs nothing.</p>
-    <div class="actions">
-      <a class="btn" href="https://calendar.app.google/4XwzG6Q6m8ZoAsHT8">Book a 30-minute call</a>
-    </div>
-    <p class="contact"><a href="mailto:benjamin@amos.tech">benjamin@amos.tech</a></p>
+  <footer>
+    <span>Benjamin Rey</span>
+    <a href="https://calendar.app.google/4XwzG6Q6m8ZoAsHT8">Prendre rendez-vous</a>
   </footer>
-</div>
 
+</div>
 </body>
 </html>
